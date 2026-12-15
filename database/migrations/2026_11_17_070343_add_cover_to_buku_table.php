@@ -9,6 +9,10 @@ return new class extends Migration
 {
     public function up(): void
     {
+        if (Schema::hasColumn('buku', 'cover')) {
+            return;
+        }
+
         Schema::table('buku', function (Blueprint $table) {
             $table->string('cover')->nullable()->after('stok');
         });
