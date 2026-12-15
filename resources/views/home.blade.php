@@ -122,7 +122,7 @@
                             <div class="col-md-3">
                                 <select name="penerbit" class="form-select" onchange="this.form.submit()">
                                     <option value="">Semua Penerbit</option>
-                                    @foreach($listPenerbit as $p)
+                                    @foreach(($listPenerbit ?? []) as $p)
                                         <option value="{{ $p }}" {{ request('penerbit') === $p ? 'selected' : '' }}>
                                             {{ $p }}
                                         </option>

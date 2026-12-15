@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AnggotaController;
@@ -28,8 +29,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 // ============================================================
 // 2. ADMIN ROUTES
 // ============================================================
-// TODO: Tambahkan proteksi middleware 'role:admin' pada grup rute admin di bawah ini
-Route::middleware(['auth'])->group(function () {
+// Semua halaman admin hanya bisa diakses oleh pengguna dengan role admin
+Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -44,4 +45,3 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('peminjaman', PeminjamanController::class);
     Route::put('/peminjaman/{peminjaman}/kembali', [PeminjamanController::class, 'kembali'])->name('peminjaman.kembali');
 });
-
